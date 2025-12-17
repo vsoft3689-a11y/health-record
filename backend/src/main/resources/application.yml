@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: health-record-deduplication
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/health_records_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+# JWT Configuration
+jwt:
+  secret: your-secret-key-change-this-in-production-minimum-256-bits
+  expiration: 86400000 # 24 hours in milliseconds
+
+# File Storage Configuration
+file:
+  storage:
+    location: ./uploads
+    encryption:
+      algorithm: AES
+      key-size: 256
+
+# CORS Configuration
+cors:
+  allowed-origins: http://localhost:3000
+
+logging:
+  level:
+    com.healthrecord: DEBUG
+    org.springframework.security: DEBUG
+
